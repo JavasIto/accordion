@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Accordion — Right Hand</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-text">
+        <h1>Button Accordion</h1>
+        <p class="subtitle">C-system chromatic keyboard — right hand treble side</p>
+      </div>
+      <div class="controls">
+        <label class="control">
+          <span>System</span>
+          <select id="system-select">
+            <option value="c-system" selected>C-system</option>
+            <option value="b-system">B-system</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Rows</span>
+          <select id="rows-select">
+            <option value="3">3 rows</option>
+            <option value="4">4 rows</option>
+            <option value="5" selected>5 rows (full)</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Volume</span>
+          <input type="range" id="volume" min="0" max="100" value="70">
+        </label>
+        <label class="control toggle">
+          <input type="checkbox" id="show-keys" checked>
+          <span>Keyboard hints</span>
+        </label>
+        <label class="control toggle">
+          <input type="checkbox" id="show-octaves">
+          <span>Octave numbers</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="keyboard-wrapper">
+        <div class="keyboard-label">Treble side — press keys or click buttons</div>
+        <div id="keyboard" class="keyboard" aria-label="Button accordion keyboard"></div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Keyboard layout</h2>
+          <ul>
+            <li>Row 1: <kbd>zxcvbnm,./</kbd> — C, Eb, F#, A…</li>
+            <li>Row 2: <kbd>sdfghjkl;'\</kbd> — C#, E, G, Bb…</li>
+            <li>Row 3: <kbd>ertyuiop[]</kbd> — D, F, Ab, B…</li>
+            <li>Row 4: <kbd>4567890-=</kbd> — Eb, F#, A, C…</li>
+            <li>Each row repeats every minor third; octave rises every 4 keys</li>
+          </ul>
+        </section>
+        <section class="panel">
+          <h2>Active notes</h2>
+          <div id="active-notes" class="active-notes">—</div>
+        </section>
+        <section class="panel legend">
+          <h2>Row pattern (C-system)</h2>
+          <div class="legend-rows">
+            <div><span class="dot row-0"></span> C — Eb — F# — A</div>
+            <div><span class="dot row-1"></span> C# — E — G — Bb</div>
+            <div><span class="dot row-2"></span> D — F — Ab — B</div>
+            <div><span class="dot row-3"></span> <em>(repeat row 1)</em></div>
+            <div><span class="dot row-4"></span> <em>(repeat row 2)</em></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span id="status">Click anywhere or press a key to start audio</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
